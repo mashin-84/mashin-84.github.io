@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>mashin — 作品集</title>
+<meta name="description" content="mashin 的作品集：《一念飛仙》放置修真 RPG、《一念飛仙外傳－墨塵傳》Boss Rush 動作遊戲。">
+<meta property="og:title" content="mashin — 作品集">
+<meta property="og:description" content="做自己想玩的遊戲。《一念飛仙》與《墨塵傳》，打開手機瀏覽器就能玩。">
+<meta property="og:image" content="https://mashin-84.github.io/assets/og.jpg">
+<meta property="og:url" content="https://mashin-84.github.io/">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#fafaf9">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23111'/%3E%3Ctext x='32' y='44' font-family='Arial,sans-serif' font-size='34' font-weight='700' fill='%23fff' text-anchor='middle'%3Em%3C/text%3E%3C/svg%3E">
+<style>
+  :root{
+    --bg:#fafaf9; --fg:#111; --muted:#6b6b6b; --line:#e7e5e4; --card:#fff;
+    --accent:#111; --radius:20px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    background:var(--bg);color:var(--fg);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;
+    line-height:1.7;-webkit-font-smoothing:antialiased;
+  }
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 22px}
+
+  header.top{position:sticky;top:0;z-index:5;background:rgba(250,250,249,.85);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid transparent;transition:border-color .2s}
+  header.top.scrolled{border-bottom-color:var(--line)}
+  .nav{display:flex;align-items:center;justify-content:space-between;height:60px}
+  .logo{font-weight:800;font-size:20px;letter-spacing:-.02em}
+  .nav ul{display:flex;gap:22px;list-style:none;font-size:15px;color:var(--muted)}
+  .nav ul a:hover{color:var(--fg)}
+
+  .hero{padding:72px 0 56px}
+  .eyebrow{font-size:13px;letter-spacing:.14em;color:var(--muted);text-transform:uppercase;margin-bottom:14px}
+  .hero h1{font-size:clamp(38px,8vw,72px);line-height:1.12;letter-spacing:-.03em;font-weight:800}
+  .hero p{margin-top:18px;font-size:clamp(16px,2.2vw,19px);color:var(--muted);max-width:34em}
+
+  section.block{padding:28px 0 60px}
+  .sec-head{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:22px;border-top:1px solid var(--line);padding-top:22px}
+  .sec-head h2{font-size:14px;letter-spacing:.14em;color:var(--muted);font-weight:600}
+  .sec-head span{font-size:14px;color:var(--muted)}
+
+  .work{display:grid;grid-template-columns:1fr;gap:22px;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;margin-bottom:26px}
+  .work .media{background:#eee;overflow:hidden}
+  .work .media img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .6s ease}
+  .work:hover .media img{transform:scale(1.03)}
+  .work .media.portrait{aspect-ratio:4/5}
+  .work .media.portrait img{object-position:top}
+  .work .media.land{aspect-ratio:16/10}
+  .work .body{padding:4px 24px 28px}
+  .tags{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+  .tag{font-size:12px;padding:4px 10px;border-radius:999px;border:1px solid var(--line);color:var(--muted)}
+  .tag.live{border-color:#bbf7d0;background:#f0fdf4;color:#15803d}
+  .tag.dev{border-color:#fde68a;background:#fffbeb;color:#a16207}
+  .work h3{font-size:clamp(24px,4vw,32px);line-height:1.25;letter-spacing:-.01em}
+  .work .sub{color:var(--muted);font-size:15px;margin-top:4px}
+  .work .desc{margin-top:14px;font-size:16px}
+  .feats{list-style:none;margin-top:16px;display:grid;gap:8px}
+  .feats li{font-size:15px;padding-left:18px;position:relative}
+  .feats li::before{content:"";position:absolute;left:0;top:.72em;width:7px;height:7px;border-radius:2px;background:var(--fg)}
+  .note{margin-top:14px;font-size:13px;color:var(--muted)}
+  .actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+  .btn{display:inline-flex;align-items:center;gap:8px;height:48px;padding:0 22px;border-radius:999px;font-size:15px;font-weight:600;transition:transform .15s,background .15s}
+  .btn:active{transform:scale(.97)}
+  .btn.primary{background:var(--accent);color:#fff}
+  .btn.primary:hover{background:#333}
+  .btn.ghost{border:1px solid var(--line);background:#fff}
+  .btn.ghost:hover{border-color:#bbb}
+  .btn svg{width:16px;height:16px}
+
+  .soon{border:1.5px dashed #d6d3d1;border-radius:var(--radius);padding:44px 24px;text-align:center;color:var(--muted)}
+  .soon b{display:block;color:var(--fg);font-size:18px;margin-bottom:6px}
+
+  .about p{font-size:16px;max-width:40em}
+  .about p+p{margin-top:12px}
+
+  footer{border-top:1px solid var(--line);padding:28px 0 calc(28px + env(safe-area-inset-bottom));font-size:13px;color:var(--muted);display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+  footer a:hover{color:var(--fg)}
+
+  @media (min-width:820px){
+    .work{grid-template-columns:5fr 6fr;gap:0;align-items:stretch}
+    .work.flip{grid-template-columns:6fr 5fr}
+    .work.flip .media{order:2}
+    .work .media.portrait,.work .media.land{aspect-ratio:auto;min-height:460px}
+    .work .body{padding:40px 40px;align-self:center}
+  }
+  @media (max-width:480px){ .nav ul{gap:16px;font-size:14px} }
+
+  .reveal{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s ease}
+  .reveal.in{opacity:1;transform:none}
+  @media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}.work:hover .media img{transform:none}}
+</style>
+</head>
+<body>
+
+<header class="top" id="top">
+  <div class="wrap nav">
+    <a class="logo" href="#">mashin</a>
+    <ul>
+      <li><a href="#works">作品</a></li>
+      <li><a href="#about">關於</a></li>
+      <li><a href="https://github.com/mashin-84" target="_blank" rel="noopener">GitHub</a></li>
+    </ul>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <div class="eyebrow">Portfolio</div>
+    <h1>做自己<br>想玩的遊戲。</h1>
+    <p>這裡收錄我做的遊戲和其他作品。全部免費、沒有廣告，打開手機瀏覽器就能玩。</p>
+  </section>
+
+  <section class="block" id="works">
+    <div class="sec-head"><h2>遊戲作品</h2><span>2 款</span></div>
+
+    <article class="work reveal">
+      <a class="media portrait" href="https://mashin-84.github.io/Cultivation/">
+        <img src="assets/yinian.webp" alt="《一念飛仙》宣傳圖" loading="lazy">
+      </a>
+      <div class="body">
+        <div class="tags"><span class="tag live">● 可遊玩</span><span class="tag">放置修真 RPG</span><span class="tag">手機直式</span></div>
+        <h3>一念飛仙</h3>
+        <div class="sub">劇情向單機放置修真 RPG</div>
+        <p class="desc">從凡人一路修煉到飛升。一邊掛機歷練，一邊推進主線劇情，你的關鍵抉擇會走向不同的結局。</p>
+        <ul class="feats">
+          <li>純粹單機，沉浸命運道途</li>
+          <li>劍、法、體、丹四大流派</li>
+          <li>瞬息 QTE，生死交鋒格擋</li>
+          <li>離線歷練，渡劫破境飛升</li>
+        </ul>
+        <div class="actions">
+          <a class="btn primary" href="https://mashin-84.github.io/Cultivation/">開始遊玩
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+        </div>
+        <p class="note">可在瀏覽器選單「加到主畫面」，當成 App 使用。</p>
+      </div>
+    </article>
+
+    <article class="work flip reveal">
+      <a class="media land" href="https://mashin-84.github.io/mochen/">
+        <img src="assets/mochen.webp" alt="《墨塵傳》營地場景" loading="lazy">
+      </a>
+      <div class="body">
+        <div class="tags"><span class="tag dev">● 開發中</span><span class="tag">橫版動作</span><span class="tag">手機橫式</span></div>
+        <h3>一念飛仙外傳－墨塵傳</h3>
+        <div class="sub">Boss Rush 橫版動作遊戲</div>
+        <p class="desc">《一念飛仙》的前傳。扮演墨塵連戰九關 Boss，看準時機招架、破架、處決。</p>
+        <ul class="feats">
+          <li>九關 Boss，九關都能從頭打到尾</li>
+          <li>招架與架勢系統，講究時機</li>
+          <li>每個 Boss 都有自己的絕招</li>
+        </ul>
+        <div class="actions">
+          <a class="btn primary" href="https://mashin-84.github.io/mochen/">搶先試玩
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+        </div>
+        <p class="note">請將手機轉成橫向遊玩。第 6–9 關美術製作中。</p>
+      </div>
+    </article>
+  </section>
+
+  <section class="block" id="others">
+    <div class="sec-head"><h2>其他作品</h2></div>
+    <div class="soon reveal"><b>更多作品準備中</b>之後會陸續放上來，敬請期待。</div>
+  </section>
+
+  <section class="block about" id="about">
+    <div class="sec-head"><h2>關於</h2></div>
+    <div class="reveal">
+      <p>我是 mashin。一開始做遊戲，只是想做出一款自己會想玩的遊戲，就這樣一路做了下來。</p>
+      <p>這裡的作品都是免費分享。遊玩時遇到問題，或有任何想法，歡迎到 GitHub 找我。</p>
+    </div>
+  </section>
+
+  <footer>
+    <span>© 2026 mashin</span>
+    <a href="https://github.com/mashin-84" target="_blank" rel="noopener">github.com/mashin-84</a>
+  </footer>
+</main>
+
+<script>
+  (function(){
+    var h=document.getElementById('top');
+    function onScroll(){ h.classList.toggle('scrolled', window.scrollY>8); }
+    window.addEventListener('scroll',onScroll,{passive:true}); onScroll();
+    var els=document.querySelectorAll('.reveal');
+    if(!('IntersectionObserver' in window)){ els.forEach(function(e){e.classList.add('in')}); return; }
+    var io=new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target);} }); },{threshold:.12});
+    els.forEach(function(e){ io.observe(e); });
+  })();
+</script>
+</body>
+</html>
